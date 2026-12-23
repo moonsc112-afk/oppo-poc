@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>poc</title></head><body><pre id="o">start</pre>
+<script>
+(function(){
+  var o=document.getElementById('o');
+  function log(s){ o.textContent += "\n"+s; }
+  window.HeytapJsApi={callback:function(i,r){ log("CB "+i+" "+JSON.stringify(r)); }};
+  function c(n,a,i){ try{ var r=window.HeytapNativeApi.invoke(n, JSON.stringify(a||{}), i); log("INV "+n+" -> "+r+" ("+i+")"); }catch(e){ log("ERR "+n+" "+e); } }
+  setTimeout(function(){
+    log("bridge="+(typeof window.HeytapNativeApi));
+    c("common.sdk_version",{},"sdk");
+    c("common.app_info",{},"appinfo");
+    c("common.app_info",{package_name:"com.oplus.account"},"appinfo2");
+    c("vip.getHeaderJson",{},"hdr");
+    c("vip.getClientContext",{},"ctx");
+    c("common.device_info",{},"dev");
+    c("common.toast",{text:"poc-toast"},("toast"));
+  }, 800);
+})();
+</script></body></html>
